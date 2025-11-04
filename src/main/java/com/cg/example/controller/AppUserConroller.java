@@ -1,0 +1,44 @@
+package com.cg.example.controller;
+
+import java.util.List;
+
+import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.http.ResponseEntity;
+import org.springframework.web.bind.annotation.GetMapping;
+import org.springframework.web.bind.annotation.PathVariable;
+import org.springframework.web.bind.annotation.PostMapping;
+import org.springframework.web.bind.annotation.RequestBody;
+import org.springframework.web.bind.annotation.RequestMapping;
+import org.springframework.web.bind.annotation.RestController;
+
+import com.cg.example.dto.AppUserDTO;
+import com.cg.example.model.AppUser;
+import com.cg.example.service.UserService;
+
+@RestController
+@RequestMapping("/users")
+public class AppUserConroller {
+	
+	@Autowired
+	private UserService userService;
+	
+
+	public ResponseEntity<AppUserDTO> createUser(@RequestBody AppUser user ){
+		AppUserDTO saved = userService.createuser(user);
+				return ResponseEntity.ok(saved);
+		
+	}
+
+	@GetMapping()
+	public ResponseEntity<List<AppUserDTO>> getAllusers(){
+		return ResponseEntity.ok(userService.getAllUsers());
+	}
+	
+	@GetMapping("/{id}")
+	public ResponseEntity<AppUserDTO> getuserById(@PathVariable Long id){
+		return ResponseEntity.ok(userService.getUserByid(id));
+	}
+	
+	
+
+}
